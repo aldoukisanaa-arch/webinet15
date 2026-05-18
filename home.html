@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>remas</title>
+</head>
+<body><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة ويبي نت - WebiNet للتقنية</title>
+    <style>
+        /* --- الألوان والهوية البصرية --- */
+        :root {
+            --primary-color: #0f172a; /* نيلي غامق فاخر */
+            --secondary-color: #2563eb; /* أزرق تقني حيوى */
+            --accent-color: #f59e0b; /* ذهبي للعروض والأزرار */
+            --bg-light: #f8fafc; /* خلفية مريحة للعين */
+            --text-dark: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- الهيدر وشعار ويبي نت --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--white);
+            font-weight: 400;
+            font-size: 18px;
+        }
+
+        /* --- محرك البحث الإبداعي --- */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 6px 18px;
+            width: 350px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--secondary-color);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* --- شريط التنقل بين الصفحات --- */
+        nav {
+            margin-top: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: 0.3s;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- شريط النقل المتحرك (ticker) --- */
+        .ticker-wrap {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 10px 0;
+            overflow: hidden;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* --- هيكلة الصفحات --- */
+        .page {
+            display: none;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            border-bottom: 4px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .intro-text {
+            line-height: 1.9;
+            font-size: 16px;
+            margin-bottom: 35px;
+            text-align: justify;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        /* --- شبكة عرض المنتجات والصور --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .product-card:hover .product-img-container img {
+            transform: scale(1.08);
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--primary-color);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-price {
+            font-size: 22px;
+            color: #10b981; /* لون أخضر جذاب للسعر */
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* --- صفحة اتصل بنا والسلة --- */
+        .contact-container, .cart-container {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 14px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .cart-summary {
+            margin-top: 25px;
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 25px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 15px;
+            flex-wrap: wrap;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* --- الفوتر وروابط التواصل الاجتماعي الحقيقية --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 5%;
+            margin-top: 60px;
+        }
+
+        .social-title {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #94a3b8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .social-links a.fb { background-color: #1877f2; }
+        .social-links a.tw { background-color: #1da1f2; }
+        .social-links a.inst { background-color: #e1306c; }
+        .social-links a.ln { background-color: #0077b5; }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر، الشعار، ومحرك البحث -->
+    <header>
+        <div class="header-container">
+            <a onclick="showPage('home')" class="logo">🌐 WebiNet <span>| ويبي نت للتقنية</span></a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن الهواتف أو الأجهزة هنا..." onkeyup="searchProducts()">
+                <button>🔍</button>
+            </div>
+        </div>
+        
+        <nav>
+            <a onclick="showPage('home')" id="nav-home" class="active">الرئيسية</a>
+            <a onclick="showPage('products')" id="nav-products">المنتجات والمعرض</a>
+            <a onclick="showPage('about')" id="nav-about">من نحن</a>
+            <a onclick="showPage('contact')" id="nav-contact">اتصل بنا</a>
+            <a onclick="showPage('cart')" id="nav-cart">سلة الشراء (🛒 <span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <!-- شريط النقل المتحرك للإعلانات والعروض -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            🔥 أهلاً بكم في ويبي نت! عروض كبرى وحصرية الآن: خصومات تصل إلى 30% عند تسوق الهواتف الخلوية وأحدث الاكسسوارات الإلكترونية والحواسيب المحمولة 💻 | شحن وتوصيل آمن وسريع لكافة المناطق عند الدفع الفوري عبر المحافظ أو البطاقات الائتمانية 💳 | تصفح الأقسام الآن!
+        </div>
+    </div>
+
+    <!-- 1. الصفحة الرئيسية (6-7 أسطر) -->
+    <div id="home" class="page active">
+        <h2>أهلاً بكم في ويبي نت</h2>
+        <div class="intro-text">
+            مرحباً بكم في منصة "ويبي نت" الإلكترونية المتكاملة، الوجهة الرقمية الرائدة والأولى لعشاق التكنولوجيا وأحدث الابتكارات الذكية في المنطقة. نحن هنا لنوفر لكم تجربة تسوق رقمية فريدة ومذهلة تجمع بين الجودة العالية، وضمان المنتجات الأصيلة، وسرعة تلبية الطلبات. يضم متجرنا تشكيلة واسعة ومختارة بعناية من الهواتف الخلوية الحديثة، الأجهزة الكهربائية والتعليمية، والحواسيب التي تلبي كافة تطلعاتكم اليومية والعملية. نسعى دائماً في ويبي نت لبناء جسور متينة من الثقة مع عملائنا من خلال تقديم حلول تكنولوجية متميزة بأسعار تنافسية لا مثيل لها في السوق المحلي. يسعدنا جداً أن نكون اختياركم الأول دائمًا، ونتمنى لكم رحلة تسوق ممتعة ومليئة بالاكتشافات التقنية الاستثنائية التي تسهل حياتكم.
+        </div>
+        
+        <h3>أحدث الهواتف والعروض المميزة</h3>
+        <div class="products-grid" id="featured-products">
+            <!-- سيتم توليد أبرز الهواتف هنا تلقائياً -->
+        </div>
+    </div>
+
+    <!-- 2. صفحة المنتجات (6-7 أسطر) -->
+    <div id="products" class="page">
+        <h2>معرض المنتجات الشامل</h2>
+        <div class="intro-text">
+            اكتشفوا عالم التقنية اللامحدود من خلال أقسام المنتجات الستة المتنوعة داخل شركة ويبي نت والمصممة خصيصاً لتناسب نمط حياتكم المتطور واحتياجاتكم المختلفة. يحتوي هذا المعرض على أحدث الهواتف الخلوية الذكية بكاميرات فائقة، والحواسيب المحمولة القوية لإنجاز أعمالكم، والأجهزة اللوحية المتميزة للدراسة والترفيه. كما نوفر لكم قسماً خاصاً بالأجهزة التعليمية المبتكرة للأطفال، والأجهزة الكهربائية للمنزل العصري، بالإضافة إلى تشكيلة من الاكسسوارات الإلكترونية الأساسية. كل منتج في معرضنا يأتي مع تفاصيل السعر الواضحة والصور الحقيقية لضمان الشفافية التامة ومساعدتكم على اتخاذ القرار الأفضل لشرائكم اليومي. تصفحوا الأقسام الآن، واختاروا ما يناسبكم، وقوموا بإضافته مباشرة إلى سلة المشتريات للاستمتاع بأقوى تجربة أداء رقمي.
+        </div>
+        
+        <div class="products-grid" id="all-products">
+            <!-- سيتم توليد الأقسام الستة كاملة هنا بالصور والأسعار -->
+        </div>
+    </div>
+
+    <!-- 3. صفحة من نحن (6-7 أسطر) -->
+    <div id="about" class="page">
+        <h2>من نحن</h2>
+        <div class="intro-text">
+            تأسست شركة "ويبي نت" برؤية مستقبلية واضحة تهدف إلى إحداث ثورة في عالم التجارة الإلكترونية وتوفير أحدث حلول التقنية لكل بيت ومؤسسة. نحن لسنا مجرد متجر إلكتروني عادي، بل منظومة متكاملة من الخبراء الشغوفين بمواكبة التطور المتسارع في عالم الهواتف، الحواسيب، والذكاء الاصطناعي. نؤمن بأن التكنولوجيا المتقدمة يجب أن تكون في متناول الجميع، ولذلك نعمل بجد لتأمين المنتجات الأصلية من المصادر العالمية المعتمدة مباشرة للمستهلك. قيمنا الأساسية ترتكز على الأمان المالي، الابتكار المستمر، والالتزام المطلق بتقديم أفضل خدمات الدعم الفني وما بعد البيع لضمان رضاكم الدائم. شكراً لثقتكم المستمرة والغالية في شركة ويبي نت كشريك رقمي موثوق، ونعدكم بأن نكون دائماً عند حسن ظنكم وتطلعاتكم.
+        </div>
+    </div>
+
+    <!-- 4. صفحة اتصل بنا (6-7 أسطر) -->
+    <div id="contact" class="page">
+        <h2>اتصل بنا</h2>
+        <div class="intro-text">
+            يسعدنا في شركة ويبي نت التواصل معكم واستقبال آرائكم في أي وقت، فرضاكم التام هو المحرك الأساسي لنجاحنا وتميزنا المستمر في السوق التقني. سواء كان لديك استفسار محدد حول مواصفات جهاز ما، أو ترغب في تتبع شحنتك، أو تواجه أي مشكلة أثناء الشراء، فإن فريقنا مستعد لمساعدتك. يمكنك التواصل معنا مباشرة من خلال ملء النموذج الإلكتروني المتواجد أدناه، أو عبر الاتصال المباشر، أو من خلال حساباتنا الرسمية على منصات التواصل. نحن نضمن لكم الرد السريع والاحترافي على جميع الرسائل خلال ساعات العمل الرسمية لتقديم تجربة مستخدم مثالية وخالية من العقبات. لا تتردد أبداً في مراسلتنا، فصوتك واقتراحاتك هي الأساس الذي نبني عليه تطوير خدماتنا ومنتجاتنا التكنولوجية دائماً.
+        </div>
+        
+        <div class="contact-container">
+            <form onsubmit="alert('تم استلام رسالتك بنجاح! سيتواصل فريق خدمة عملاء ويبي نت معك قريباً.'); return false;">
+                <div class="form-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" required placeholder="أدخل اسمك الكريم هنا">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني:</label>
+                    <input type="email" required placeholder="yourname@example.com">
+                </div>
+                <div class="form-group">
+                    <label>كيف يمكننا مساعدتك؟</label>
+                    <textarea rows="5" required placeholder="اكتب استفسارك أو تفاصيل طلبك هنا..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال الرسالة الآن</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. صفحة سلة الشراء ووسائل الدفع (6-7 أسطر) -->
+    <div id="cart" class="page">
+        <h2>سلة المشتريات والدفع الآمن</h2>
+        <div class="intro-text">
+            مرحباً بك في صفحة مراجعة المشتريات وسداد الفواتير الآمنة الخاصة بشركة ويبي نت، حيث الأمان والسهولة في إتمام كافة عمليات الشراء الرقمية. هنا يمكنك استعراض جميع الهواتف الذكية، الأجهزة الكهربائية، والاكسسوارات المتميزة التي قمت باختيارها أثناء جولاتك الممتعة داخل أقسام متجرنا. نتيح لك مراجعة الكميات بدقة، وتعديل الطلبيات بالحذف أو الإضافة، ومعرفة السعر الإجمالي الشامل لكافة المنتجات بكل شفافية قبل خطوة الدفع النهائية. كما نوفر لك خيارات دفع إلكتروني متعددة تتوافق مع أعلى معايير الأمان العالمية لحماية بياناتك وحساباتك الشخصية من أي اختراق. يرجى مراجعة طلبك واختيار وسيلة الدفع التي تناسبك لإتمام العملية بنجاح، لنبدأ على الفور في تجهيز وشحن طلبك لباب منزلك.
+        </div>
+        
+        <div class="cart-container">
+            <h3>المنتجات المضافة في السلة:</h3>
+            <div id="cart-items" style="margin: 20px 0; color: var(--primary-color);">السلة فارغة حالياً، تفضل بزيارة المعرض وأضف منتجاتك المفضلة!</div>
+            
+            <div class="cart-summary">
+                <h4>إجمالي الحساب: <span id="cart-total" style="color: #10b981; font-size: 24px;">0</span> دينار</h4>
+                
+                <h3 style="margin-top: 25px;">وسائل الدفع المعتمدة لدينا:</h3>
+                <div class="payment-methods">
+                    <span>💳 بطاقات ائتمانية (Visa / MasterCard)</span>
+                    <span>📱 المحافظ الإلكترونية الذكية (Zain Cash / Orange / Umniah)</span>
+                    <span>💵 الدفع نقداً عند الاستلام لباب المنزل</span>
+                </div>
+                <br>
+                <button class="submit-btn" style="background-color: #10b981; color: white;" onclick="checkout()">تأكيد الطلب وإتمام الدفع</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر وروابط شبكات التواصل الاجتماعي الحقيقية -->
+    <footer>
+        <p class="social-title">تابع شركة ويبي نت عبر منصات التواصل الاجتماعي الرسمية:</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank" class="fb">فيسبوك - Facebook</a>
+            <a href="https://www.x.com" target="_blank" class="tw">تويتر (X)</a>
+            <a href="https://www.instagram.com" target="_blank" class="inst">إنستغرام - Instagram</a>
+            <a href="https://www.linkedin.com" target="_blank" class="ln">لينكد إن - LinkedIn</a>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #334155; margin-bottom: 20px;">
+        <p>جميع الحقوق محفوظة © 2026 لشركة <strong>ويبي نت (WebiNet) للحلول التقنية</strong></p>
+    </footer>
+
+    <!-- نظام تشغيل المتجر والبحث والسلة (JavaScript) -->
+    <script>
+        // قاعدة البيانات المتكاملة للأقسام الستة المطلوبة مع صور حقيقية ومخصصة للهواتف وباقي الأجهزة
+        const productsData = [
+            { 
+                id: 1, 
+                name: "هاتف ايفون 15 برو ماكس الذكي", 
+                category: "الهواتف الخلوية", 
+                price: 950, 
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 2, 
+                name: "هاتف سامسونج جالاكسي S24 الترا", 
+                category: "الهواتف الخلوية", 
+                price: 890, 
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 3, 
+                name: "شاشة تلفاز ذكية 4K OLED مجسمة", 
+                category: "الأجهزة الكهربائية", 
+                price: 420, 
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 4, 
+                name: "حقيبة وجهاز لوحي تفاعلي تعليمي متطور", 
+                category: "الأجهزة التعليمية", 
+                price: 75, 
+                image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 5, 
+                name: "حاسوب محمول للأعمال وجيمينج كور i7", 
+                category: "الحواسيب المحمولة", 
+                price: 680, 
+                image: "https://images.unsplash.com/photo-1496181130204-755241524eab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 6, 
+                name: "جهاز لوحي (تابلت) شاشة عالية الدقة مع قلم", 
+                category: "الأجهزة اللوحية", 
+                price: 310, 
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            },
+            { 
+                id: 7, 
+                name: "سماعات رأس لاسلكية محيطية عازلة للصوت", 
+                category: "الاكسسوارات الالكترونية", 
+                price: 40, 
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+            }
+        ];
+
+        let cart = [];
+
+        // نظام التنقل الذكي والسلس بين صفحات الموقع
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // بناء المنتجات وعرضها بشكل إبداعي فور تحميل الموقع
+        function renderProducts() {
+            const featuredGrid = document.getElementById('featured-products');
+            const allGrid = document.getElementById('all-products');
+            
+            // عرض كافة المنتجات في صفحة المعرض
+            allGrid.innerHTML = productsData.map(p => `
+                <div class="product-card" data-name="${p.name}">
+                    <div class="product-img-container">
+                        <img src="${p.image}" alt="${p.name}">
+                    </div>
+                    <div class="product-category">${p.category}</div>
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-price">${p.price} دينار</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${p.id})">إضافة للسلة 🛒</button>
+                </div>
+            `).join('');
+
+            // عرض الهواتف الخلوية المميزة في الصفحة الرئيسية كعروض
+            const phones = productsData.filter(p => p.category === "الهواتف الخلوية");
+            featuredGrid.innerHTML = phones.map(p => `
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="${p.image}" alt="${p.name}">
+                    </div>
+                    <div class="product-category">عرض خاص للهواتف 🔥</div>
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-price">${p.price - 30} دينار <del style="font-size:13px; color:gray; font-weight:normal;">${p.price} دينار</del></div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${p.id})">اغتنم العرض وأضف للسلة 🛒</button>
+                </div>
+            `).join('');
+        }
+
+        // إضافة المنتجات إلى سلة المشتريات
+        function addToCart(id) {
+            const product = productsData.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            alert(`رائع! تم إضافة [ ${product.name} ] إلى سلة المشتريات الخاصة بك بنجاح.`);
+        }
+
+        // تحديث وعرض الفواتير داخل السلة
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItemsDiv = document.getElementById('cart-items');
+            
+            if(cart.length === 0) {
+                cartItemsDiv.innerHTML = "السلة فارغة حالياً، تفضل بزيارة المعرض وأضف منتجاتك المفضلة!";
+                document.getElementById('cart-total').innerText = 0;
+                return;
+            }
+
+            let total = 0;
+            let itemsHtml = '<ul style="padding-right:20px;">';
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsHtml += `
+                    <li style="margin-bottom:15px; font-size:16px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
+                        🎯 ${item.name} - <span style="color:#10b981;">${item.price} دينار</span> 
+                        <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold; margin-right:15px;">[حذف عنصر ❌]</button>
+                    </li>`;
+            });
+            itemsHtml += '</ul>';
+            
+            cartItemsDiv.innerHTML = itemsHtml;
+            document.getElementById('cart-total').innerText = total;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                alert("السلة فارغة، يرجى ملء السلة بالمنتجات التقنية أولاً قبل الدفع.");
+                return;
+            }
+            alert("تهانينا! تم تسجيل طلبك بنجاح من ويبي نت. سنقوم بالتواصل معك لتأكيد الشحن الفوري.");
+            cart = [];
+            updateCart();
+            showPage('home');
+        }
+
+        // محرك البحث الفوري والإبداعي
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            showPage('products'); // الانتقال التلقائي لصفحة المنتجات عند بدء الكتابة
+            
+            const cards = document.querySelectorAll('#all-products .product-card');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                if(name.includes(query)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // تشغيل البناء البرمجي للموقع عند الفتح مباشرة
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
